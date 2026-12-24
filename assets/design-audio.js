@@ -1,15 +1,15 @@
 /* THE DESIGN · spotlight ignition sound.
-   The clip is the car's own ignition hit. The hit sits 0.97s into the clip and
-   the headlights come up ~3.0s into the design video (desktop and mobile share
-   the same 10s timeline), so the clip starts at 2.03s of video time and the hit
-   lands on the light. The video itself stays muted + autoplaying; this only
-   drives a separate <audio> element, so no browser blocks the picture.
-   Swapping to a longer intro take = change SRC and CUE (0 for a clip that
-   already starts at the top of the video). */
+   The clip is the car's own lights-on hit (0.70s into the file). The re-timed
+   design video (0.0-3.4s slowed to 5.2s, 11.67s total; desktop and mobile share
+   the same timeline) shows the headlights coming up at ~3.85s, so the clip
+   starts at 3.15s of video time and the hit lands on the light.
+   The video itself stays muted + autoplaying; this only drives a separate
+   <audio> element, so no browser blocks the picture. The section's visibility
+   drives it: enter = play from the top, leave = pause and rewind at once. */
 (function () {
   "use strict";
-  var SRC = "assets/sound-a-from-your-video.mp3?v=11";
-  var CUE = 2.03;        /* video time where the clip starts (hit lands on the light) */
+  var SRC = "assets/sound-his-lights.mp3?v=12";
+  var CUE = 3.15;        /* video time where the clip starts (hit lands on the light) */
   var DRIFT = 0.18;      /* resync when audio and video drift further apart */
   var video = document.querySelector("#design video.bg-video");
   if (!video) return;
