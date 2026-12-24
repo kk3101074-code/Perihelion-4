@@ -1811,7 +1811,7 @@ document.addEventListener("error", function(e){
   <section class="section-pad" id="design">
     <div class="wrap">
       <figure class="figure fig-wide reveal">
-        <video class="bg-video flip" data-onview data-src="assets/video-design.mp4?v=6" data-src-m="assets/video-design-m.mp4?v=6" data-rate="1" poster="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23000'/%3E%3C/svg%3E" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Matte black hypercar traced in red light driving in side profile in the opposite direction, smoke at its rear tyres"></video>
+        <video class="bg-video flip" data-onview data-src="assets/video-design.mp4?v=7" data-src-m="assets/video-design-m.mp4?v=7" data-rate="1" poster="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23000'/%3E%3C/svg%3E" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Matte black hypercar traced in red light driving in side profile in the opposite direction, smoke at its rear tyres"></video>
         <i class="vid-fade" aria-hidden="true"></i>
         <div class="fig-head">
           <p class="label"><b>02</b> AERODYNAMIC ARCHITECTURE</p>
@@ -5903,21 +5903,21 @@ window.PerihelionLoadThree = (function(){
 </script>
 
 <script>
-/* THE DESIGN plays only while it is actually on screen: every arrival starts
-   from the first (black) frame, so the dark opening and the headlight ramp are
-   never skipped. Leaving the view pauses it and rewinds to 0. No other clip is
-   touched. */
+/* THE DESIGN is driven by its own visibility, not by page load: it starts the
+   moment the clip itself is 10% on screen (so the dark opening is never missed
+   on phones or desktop), loops normally while it stays there, and pauses +
+   rewinds to 0 once it leaves. Every other clip keeps the generic behaviour. */
 (function(){
   var v = document.querySelector('video.bg-video[data-onview]');
   if (!v) return;
   v.muted = true; v.setAttribute("muted",""); v.playsInline = true; v.loop = true;
   v.playbackRate = parseFloat(v.dataset.rate || "1") || 1;
+  var needsReset = true;
   function ensure(){
     if (!v.getAttribute("src") && v.dataset.src)
       v.src = (window.PeriMobileVideo && v.dataset.srcM) ? v.dataset.srcM : v.dataset.src;
     if (v.preload !== "auto") v.preload = "auto";
   }
-  function introDone(){ return document.body.classList.contains("intro-done"); }
   function frac(){
     var r = v.getBoundingClientRect();
     if (!r.height) return 0;
@@ -5925,23 +5925,34 @@ window.PerihelionLoadThree = (function(){
     return vis > 0 ? vis / r.height : 0;
   }
   function start(){
-    if (document.hidden || !introDone()) return;
+    if (document.hidden) return;
     ensure();
-    if (v.currentTime > 0.05){ try { v.currentTime = 0; } catch(e){} }
+    if (needsReset || v.currentTime > 0.05){ try { v.currentTime = 0; } catch(e){} }
+    needsReset = false;
     var p; try { p = v.play(); } catch(e){ return; }
     if (p && p.catch) p.catch(function(){});
   }
   function stop(){
+    needsReset = true;
     try { v.pause(); } catch(e){}
     try { v.currentTime = 0; } catch(e){}
   }
   if ("IntersectionObserver" in window){
     new IntersectionObserver(function(es){
       es.forEach(function(e){ if (e.isIntersecting) ensure(); });
-    }, {rootMargin:"700px 0px"}).observe(v);
+    }, {rootMargin:"800px 0px"}).observe(v);
+    new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (e.isIntersecting && e.intersectionRatio >= 0.1) start();
+        else if (!e.isIntersecting) stop();
+      });
+    }, {threshold:[0, 0.1, 0.25]}).observe(v);
   }
+  /* safety net: some in-app browsers are unreliable about observer callbacks */
   setInterval(function(){
-    if (frac() >= 0.4){ if (v.paused) start(); }
+    if (document.hidden) return;
+    var f = frac();
+    if (f >= 0.1){ if (v.paused || v.ended) start(); }
     else if (!v.paused) stop();
   }, 400);
   document.addEventListener("visibilitychange", function(){ if (document.hidden) stop(); });
