@@ -996,9 +996,9 @@
   #intro .intro-glow,#intro .intro-rim,#intro .intro-smoke,#intro .intro-dark,
   #intro .intro-beam,#intro .flare,#intro .intro-flash{display:none}
   @media (max-width:760px){
-    .fig-head{width:76%;padding:20px 18px;justify-content:flex-end;padding-bottom:42px;
-      background:linear-gradient(90deg,rgba(3,3,4,.72),rgba(3,3,4,.18) 62%,transparent 86%),linear-gradient(0deg,rgba(3,3,4,.88) 0%,rgba(3,3,4,.52) 42%,transparent 78%)}
-    .figure .bg-video{object-position:64% 50%}
+    .fig-head{width:100%;left:0;right:0;padding:20px 18px;justify-content:flex-end;padding-bottom:42px;
+      background:linear-gradient(0deg,rgba(3,3,4,.90) 0%,rgba(3,3,4,.55) 42%,rgba(3,3,4,.12) 68%,transparent 88%)}
+    .figure .bg-video{object-position:50% 50%}
     .fig-head h2{font-size:clamp(34px,9.5vw,50px)}
     .fig-head .lede{display:none}
     .hero-media .bg-video{object-position:64% 50%}
@@ -1044,11 +1044,11 @@
   body.intro-done .hero-media .bg-video{animation:heroEnter 2.6s cubic-bezier(.22,.75,.24,1) both}
   @keyframes heroEnter{from{transform:translate3d(13%,0,0) scale(1.07)}
     to{transform:translate3d(0,0,0) scale(1.07)}}
-  #design .figure .bg-video.flip{transform:scale(1.12)}
+  #design .figure .bg-video.flip{transform:none}
   /* the design clip reveals then holds its side profile, so the camera
      keeps travelling past it — opposite the hero's direction — and the
      car never sits frozen on screen */
-  #design .figure.playing .bg-video.flip{animation:designDrift 7s ease-in-out infinite alternate}
+  #design .figure.playing .bg-video.flip{animation:none}
   @keyframes designDrift{from{transform:translate3d(2.6%,0,0) scale(1.12)}
     to{transform:translate3d(-2.6%,0,0) scale(1.12)}}
   .tunnel-smoke.s-rear{left:auto;right:-6%;bottom:2%;width:58%;height:46%;opacity:.75;
@@ -1811,7 +1811,7 @@ document.addEventListener("error", function(e){
   <section class="section-pad" id="design">
     <div class="wrap">
       <figure class="figure fig-wide reveal">
-        <video class="bg-video flip" data-onview data-src="assets/video-design.mp4?v=9" data-src-m="assets/video-design-m.mp4?v=9" data-rate="1" poster="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23000'/%3E%3C/svg%3E" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Matte black hypercar traced in red light driving in side profile in the opposite direction, smoke at its rear tyres"></video>
+        <video class="bg-video flip" data-onview data-src="assets/video-design.mp4?v=10" data-src-m="assets/video-design-m.mp4?v=10" data-rate="1" poster="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23000'/%3E%3C/svg%3E" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Matte black hypercar traced in red light driving in side profile in the opposite direction, smoke at its rear tyres"></video>
         <i class="vid-fade" aria-hidden="true"></i>
         <div class="fig-head">
           <p class="label"><b>02</b> AERODYNAMIC ARCHITECTURE</p>
