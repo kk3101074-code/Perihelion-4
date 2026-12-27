@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
 <script>window.PeriMobileVideo=!!((window.matchMedia&&matchMedia("(max-width:900px)").matches)||(navigator.connection&&navigator.connection.saveData));</script>
-<link rel="preload" as="image" href="assets/poster-intro.jpg" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/poster-intro-ferrari.jpg" fetchpriority="high" />
 <title>PERIHELION — Beyond Limits</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -996,9 +996,9 @@
   #intro .intro-glow,#intro .intro-rim,#intro .intro-smoke,#intro .intro-dark,
   #intro .intro-beam,#intro .flare,#intro .intro-flash{display:none}
   @media (max-width:760px){
-    .fig-head{width:100%;left:0;right:0;padding:20px 18px;justify-content:flex-end;padding-bottom:42px;
-      background:linear-gradient(0deg,rgba(3,3,4,.90) 0%,rgba(3,3,4,.55) 42%,rgba(3,3,4,.12) 68%,transparent 88%)}
-    .figure .bg-video{object-position:50% 50%}
+    .fig-head{width:76%;padding:20px 18px;justify-content:flex-end;padding-bottom:42px;
+      background:linear-gradient(90deg,rgba(3,3,4,.72),rgba(3,3,4,.18) 62%,transparent 86%),linear-gradient(0deg,rgba(3,3,4,.88) 0%,rgba(3,3,4,.52) 42%,transparent 78%)}
+    .figure .bg-video{object-position:64% 50%}
     .fig-head h2{font-size:clamp(34px,9.5vw,50px)}
     .fig-head .lede{display:none}
     .hero-media .bg-video{object-position:64% 50%}
@@ -1044,11 +1044,11 @@
   body.intro-done .hero-media .bg-video{animation:heroEnter 2.6s cubic-bezier(.22,.75,.24,1) both}
   @keyframes heroEnter{from{transform:translate3d(13%,0,0) scale(1.07)}
     to{transform:translate3d(0,0,0) scale(1.07)}}
-  #design .figure .bg-video.flip{transform:none}
+  #design .figure .bg-video.flip{transform:scale(1.12)}
   /* the design clip reveals then holds its side profile, so the camera
      keeps travelling past it — opposite the hero's direction — and the
      car never sits frozen on screen */
-  #design .figure.playing .bg-video.flip{animation:none}
+  #design .figure.playing .bg-video.flip{animation:designDrift 7s ease-in-out infinite alternate}
   @keyframes designDrift{from{transform:translate3d(2.6%,0,0) scale(1.12)}
     to{transform:translate3d(-2.6%,0,0) scale(1.12)}}
   .tunnel-smoke.s-rear{left:auto;right:-6%;bottom:2%;width:58%;height:46%;opacity:.75;
@@ -1154,6 +1154,71 @@
     [dir="rtl"] #intro .intro-chapters span{left:auto;right:16px}
   }
 
+
+  /* ===== Ferrari intro: same five acts, retimed to the 10s footage =====
+     01 darkness/red line -> lightning strike + ignition -> 02 orbit ->
+     03 profile -> 04 wheel tracking -> 05 tunnel unleashed. */
+  #intro.play .intro-scene{animation:intro3Shake 10s linear forwards}
+  @keyframes intro3Shake{
+    0%,9.2%,12.5%,79%,82.5%,100%{transform:translate3d(0,0,0)}
+    9.8%{transform:translate3d(2.2px,-1.8px,0)}10.6%{transform:translate3d(-2.4px,1.9px,0)}
+    11.4%{transform:translate3d(1.5px,1.2px,0)}
+    80%{transform:translate3d(0,3px,0)}80.7%{transform:translate3d(3px,-2.4px,0)}
+    81.4%{transform:translate3d(-2.8px,2.2px,0)}82%{transform:translate3d(1.8px,-1.4px,0)}}
+  #intro.play .intro-glow{animation:intro3Glow 10s ease forwards}
+  @keyframes intro3Glow{0%{opacity:.5;transform:translate(-50%,-50%) scale(.92)}
+    12%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+    30%{opacity:.65}52%{opacity:.95;transform:translate(-50%,-50%) scale(1.14)}
+    72%{opacity:.7}84%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}
+    96%,100%{opacity:.45;transform:translate(-50%,-50%) scale(1.02)}}
+  #intro.play .intro-rim{animation:intro3Rim 10s cubic-bezier(.4,.6,.3,1) forwards}
+  @keyframes intro3Rim{0%,6%{opacity:0;transform:translate3d(-135%,0,0) skewX(-18deg)}
+    10%{opacity:1}30%{opacity:1;transform:translate3d(255%,0,0) skewX(-18deg)}
+    33%,52%{opacity:0;transform:translate3d(-135%,0,0) skewX(-18deg)}
+    57%{opacity:1}76%{opacity:1;transform:translate3d(255%,0,0) skewX(-18deg)}
+    79%,100%{opacity:0;transform:translate3d(290%,0,0) skewX(-18deg)}}
+  #intro.play .intro-smoke.s1{animation:intro3Smoke1 10s ease forwards}
+  #intro.play .intro-smoke.s2{animation:intro3Smoke2 10s ease forwards}
+  @keyframes intro3Smoke1{0%{opacity:0;transform:translate3d(-2.5%,1.5%,0) scale(1)}
+    16%{opacity:.8}48%{opacity:.65;transform:translate3d(1.5%,-1.4%,0) scale(1.07)}
+    78%{opacity:.9;transform:translate3d(3.2%,-3%,0) scale(1.13)}
+    100%{opacity:.45;transform:translate3d(5%,-4.2%,0) scale(1.17)}}
+  @keyframes intro3Smoke2{0%{opacity:0;transform:translate3d(3%,2%,0) scaleX(-1)}
+    22%{opacity:.65}62%{opacity:.8;transform:translate3d(-1.2%,-2%,0) scaleX(-1) scale(1.09)}
+    100%{opacity:.35;transform:translate3d(-4%,-3.6%,0) scaleX(-1) scale(1.14)}}
+  /* the lightning flash lands with the strike at ~1s */
+  #intro.play .intro-flash{animation:intro3Flash 10s ease forwards}
+  @keyframes intro3Flash{0%,8.6%{opacity:0}9.6%{opacity:.85}11%{opacity:.15}
+    12%{opacity:.55}14.5%,79%{opacity:0}80.4%{opacity:.7}83%,100%{opacity:0}}
+  #intro.play .letterbox.top{animation:barTop3 10s cubic-bezier(.7,0,.25,1) forwards}
+  #intro.play .letterbox.bottom{animation:barBottom3 10s cubic-bezier(.7,0,.25,1) forwards}
+  @keyframes barTop3{0%,92%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-101%,0)}}
+  @keyframes barBottom3{0%,92%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,101%,0)}}
+  #intro.play .intro-progress{animation:introProg 10s linear forwards}
+  #intro .intro-ticks{background:linear-gradient(90deg,transparent 20%,rgba(244,241,236,.55) 20%,rgba(244,241,236,.55) calc(20% + 2px),transparent calc(20% + 2px),
+      transparent 42%,rgba(244,241,236,.55) 42%,rgba(244,241,236,.55) calc(42% + 2px),transparent calc(42% + 2px),
+      transparent 60%,rgba(244,241,236,.55) 60%,rgba(244,241,236,.55) calc(60% + 2px),transparent calc(60% + 2px),
+      transparent 80%,rgba(244,241,236,.55) 80%,rgba(244,241,236,.55) calc(80% + 2px),transparent calc(80% + 2px))}
+  #intro.play .intro-title p{animation:intro3Sub 10s ease forwards}
+  #intro.play .intro-title h2{animation:intro3Title 10s cubic-bezier(.2,.7,.2,1) forwards}
+  #intro.play .intro-rule{animation:intro3Rule 10s ease forwards}
+  @keyframes intro3Sub{0%,12%{opacity:0;transform:translate3d(0,14px,0)}
+    17%,30%{opacity:1;transform:translate3d(0,0,0)}36%,100%{opacity:0;transform:translate3d(0,-10px,0)}}
+  @keyframes intro3Title{0%,76%{opacity:0;transform:translate3d(0,-64px,0) scale(1.42)}
+    81%{opacity:1;transform:translate3d(0,7px,0) scale(.985)}
+    83.5%{opacity:1;transform:translate3d(0,-3px,0) scale(1.018)}
+    86%,95%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+    100%{opacity:0;transform:translate3d(0,-22px,0) scale(1.04)}}
+  @keyframes intro3Rule{0%,79%{transform:scaleX(0);opacity:0}
+    87%,95%{transform:scaleX(1);opacity:1}100%{opacity:0}}
+  #intro.play .intro-chapters .ch1{animation:chapterFade 1.9s ease .2s forwards}
+  #intro.play .intro-chapters .ch2{animation:chapterFade 2s ease 2.2s forwards}
+  #intro.play .intro-chapters .ch3{animation:chapterFade 1.7s ease 4.3s forwards}
+  #intro.play .intro-chapters .ch4{animation:chapterFade 1.9s ease 6.1s forwards}
+  #intro.play .intro-chapters .ch5{animation:chapterFade 1.8s ease 8.1s forwards}
+  #intro.play .intro-hint{animation:intro3Hint 10s ease forwards}
+  @keyframes intro3Hint{0%,34%{opacity:1}42%,100%{opacity:0}}
+
   /* ---------- WhatsApp customer contact ---------- */
   .wa-fab{position:fixed;z-index:68;inset-inline-end:18px;
     bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -1211,7 +1276,7 @@ document.addEventListener("error", function(e){
 <!-- intro: darkness, then ignition. Armed until the first tap (which also
      unlocks the V12 sound) or a short timeout starts it silently. -->
 <div id="intro" aria-hidden="false">
-  <div class="intro-scene"><video id="introVideo" data-src="assets/video-intro-showcase.mp4?v=3" data-src-m="assets/video-intro-showcase-m.mp4?v=3" poster="assets/poster-intro.jpg" autoplay muted playsinline webkit-playsinline preload="auto" fetchpriority="high" disablepictureinpicture aria-label="Full cinematic showcase of the matte black hypercar: red line in darkness, orbiting reveal with headlights igniting through smoke, opposite side profile, tracking shot from forged wheel to LED headlight, then unleashed through a red-lit tunnel"></video></div>
+  <div class="intro-scene"><video id="introVideo" data-src="assets/video-intro-ferrari.mp4" data-src-m="assets/video-intro-ferrari-m.mp4" poster="assets/poster-intro-ferrari.jpg" autoplay muted playsinline webkit-playsinline preload="auto" fetchpriority="high" disablepictureinpicture aria-label="Cinematic Ferrari intro: matte black Ferrari with red lines in darkness, lightning strikes and the headlights ignite through smoke, orbiting reveal, wheel tracking shot, then unleashed through a red-lit tunnel"></video></div>
   <div class="intro-glow"></div>
   <div class="intro-rim"></div>
   <div class="intro-smoke s1"></div>
@@ -1250,7 +1315,7 @@ document.addEventListener("error", function(e){
 (function(){
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var DUR = 20.71;               /* seconds: the full five-act showcase, matches the CSS timeline */
+  var DUR = 10.03;               /* seconds: the Ferrari footage, matches the CSS timeline */
   var INTRO_LEVEL = .62;         /* calmer master level: same deep V12, a bit quieter */
   var intro = document.getElementById("intro");
   function ensureIntroSrc(iv){
@@ -1480,6 +1545,10 @@ document.addEventListener("error", function(e){
     soundOn = true;
     if (intro) intro.classList.add("sound-on");
     paintMute();
+    /* the footage carries its own thunder + engine: unmute it so the
+       strike lands exactly on the lightning, joined at this second */
+    var ivS = intro ? intro.querySelector("#introVideo") : null;
+    if (ivS){ try { ivS.muted = false; ivS.volume = .92; } catch(e){} }
     nodes = buildVoice();
     var t = actx.currentTime;
     nodes.master.gain.setValueAtTime(0, t);
@@ -1487,43 +1556,20 @@ document.addEventListener("error", function(e){
     /* the intro engine is the GT's real rendered V12 (exhaust-pulse
        model from the main script), joined at the picture's second;
        the oscillator voice stays only as a fallback */
-    var rendered = null;
-    try {
-      if (window.PerihelionRenderEngine)
-        rendered = window.PerihelionRenderEngine(actx, "v12hyb", 11500, CURVE, 20.96, 1.15);
-    } catch (e) { rendered = null; }
-    if (rendered){
-      nodes.engine.gain.value = 0;
-      var src = actx.createBufferSource();
-      src.buffer = rendered;
-      var sg = actx.createGain(); sg.gain.value = 1.15;
-      src.connect(sg); sg.connect(nodes.bus);
-      src.start(0, Math.min(atSec, 20.8));
-      nodes.oscs.push(src);
-    } else {
-      var lastPast = null;
-      CURVE.forEach(function(ev){
-        if (ev[0] <= atSec) lastPast = ev;
-        else later((ev[0] - atSec) * 1000, function(){ applyRpm(ev[1], ev[2]); });
-      });
-      if (lastPast) applyRpm(lastPast[1], .12);
-      if (atSec < 1.08) crank(1.15 - atSec);
-    }
-    if (atSec < 1.15) later((1.15 - atSec) * 1000, function(){ boom(.7); });
-    if (atSec < 6.35) later((6.35 - atSec) * 1000, function(){ boom(.95); });
-    if (atSec < 16.90) later((16.90 - atSec) * 1000, function(){ boom(1.0); });
-    if (atSec < 4.70) later((4.70 - atSec) * 1000, function(){ crackle(9); });
-    if (atSec < 12.10) later((12.10 - atSec) * 1000, function(){ crackle(9); });
-    if (atSec < 19.35) later((19.35 - atSec) * 1000, function(){ crackle(13); });
+    nodes.engine.gain.value = 0;   /* footage audio leads; synth adds chest only */
+    if (atSec < 1.0) later((1.0 - atSec) * 1000, function(){ boom(.85); });
+    if (atSec < 8.05) later((8.05 - atSec) * 1000, function(){ boom(1.0); });
+    if (atSec < 2.2) later((2.2 - atSec) * 1000, function(){ crackle(7); });
+    if (atSec < 9.35) later((9.35 - atSec) * 1000, function(){ crackle(11); });
     /* settle and die away under the hero reveal */
-    later(Math.max(0, (19.90 - atSec)) * 1000, function(){
+    later(Math.max(0, (9.35 - atSec)) * 1000, function(){
       if (!nodes) return;
       var tt = actx.currentTime;
       nodes.master.gain.cancelScheduledValues(tt);
       nodes.master.gain.setValueAtTime(nodes.master.gain.value, tt);
       nodes.master.gain.linearRampToValueAtTime(0, tt + .75);
     });
-    later(Math.max(0, (20.85 - atSec)) * 1000, function(){ stopSound(true); });
+    later(Math.max(0, (10.1 - atSec)) * 1000, function(){ stopSound(true); });
   }
   function stopSound(immediate){
     clearTimers();
@@ -1659,7 +1705,7 @@ document.addEventListener("error", function(e){
     if (!intro || done) { done = true; return; }
     done = true;
     var iv2 = intro.querySelector("#introVideo");
-    if (iv2){ try { iv2.pause(); } catch(e){} }
+    if (iv2){ try { iv2.pause(); iv2.muted = true; } catch(e){} }
     intro.classList.add("done");
     var el = intro;
     setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 760);
@@ -1675,6 +1721,8 @@ document.addEventListener("error", function(e){
       paintMute();
       if (muted) el.classList.add("sound-on");       /* hint off: silence was chosen */
       else if (!soundOn) el.classList.remove("sound-on");
+      var ivM = el.querySelector("#introVideo");
+      if (ivM){ try { ivM.muted = muted || !soundOn; } catch(e){} }
       if (muted){
         if (nodes && actx) nodes.master.gain.setTargetAtTime(0, actx.currentTime, .06);
         if (!started) requestStart(false);
@@ -1770,7 +1818,7 @@ document.addEventListener("error", function(e){
 <main id="top">
   <!-- 01 · THE REVEAL -->
   <section class="hero" id="reveal">
-    <div class="hero-media"><video class="bg-video" data-src="assets/video-hero.mp4?v=3" data-src-m="assets/video-hero-m.mp4?v=3" poster="assets/poster-hero.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="high" aria-label="Matte black hypercar emerging from darkness and smoke as its headlights ignite, turning into a side profile"></video></div>
+    <div class="hero-media"><video class="bg-video" data-src="assets/video-hero.mp4" data-src-m="assets/video-hero-m.mp4" poster="assets/poster-hero.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="high" aria-label="Matte black hypercar emerging from darkness and smoke as its headlights ignite, turning into a side profile"></video></div>
     <p class="side-note">PERIHELION — EST. IN DARKNESS</p>
     <div class="wrap hero-inner">
       <p class="label reveal in"><b>01</b> THE REVEAL</p>
@@ -1811,7 +1859,7 @@ document.addEventListener("error", function(e){
   <section class="section-pad" id="design">
     <div class="wrap">
       <figure class="figure fig-wide reveal">
-        <video class="bg-video flip" data-onview data-src="assets/video-design.mp4?v=14" data-src-m="assets/video-design-m.mp4?v=14" data-rate="1" poster="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='9'%3E%3Crect width='16' height='9' fill='%23000'/%3E%3C/svg%3E" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Matte black hypercar traced in red light driving in side profile in the opposite direction, smoke at its rear tyres"></video>
+        <video class="bg-video flip" data-src="assets/video-design.mp4" data-src-m="assets/video-design-m.mp4" data-rate="1.3" poster="assets/poster-design.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Matte black hypercar traced in red light driving in side profile in the opposite direction, smoke at its rear tyres"></video>
         <i class="vid-fade" aria-hidden="true"></i>
         <div class="fig-head">
           <p class="label"><b>02</b> AERODYNAMIC ARCHITECTURE</p>
@@ -1833,7 +1881,7 @@ document.addEventListener("error", function(e){
   <section class="section-pad details" id="details">
     <div class="wrap">
       <figure class="figure fig-wide reveal detail-fig">
-        <video class="bg-video" data-src="assets/video-details.mp4?v=3" data-src-m="assets/video-details-m.mp4?v=3" poster="assets/poster-details.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Close-up travelling from the forged front wheel with red brake caliper along the matte black bodywork to the angular LED headlight"></video>
+        <video class="bg-video" data-src="assets/video-details.mp4" data-src-m="assets/video-details-m.mp4" poster="assets/poster-details.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Close-up travelling from the forged front wheel with red brake caliper along the matte black bodywork to the angular LED headlight"></video>
         <i class="vid-fade" aria-hidden="true"></i>
         <div class="fig-head">
           <p class="label"><b>03</b> MATERIAL MASTERY</p>
@@ -2035,7 +2083,7 @@ document.addEventListener("error", function(e){
 
   <!-- 04 · UNLEASHED -->
   <section class="unleashed" id="unleashed">
-    <div class="bg"><video class="bg-video" data-src="assets/video-tunnel.mp4?v=3" data-src-m="assets/video-tunnel-m.mp4?v=3" data-rate="1.35" poster="assets/poster-tunnel.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Matte black hypercar driving through a dark tunnel as faint red light gradually turns on around it, smoke drifting in the background"></video><i class="tunnel-dim" aria-hidden="true"></i><i class="tunnel-glow" aria-hidden="true"></i><i class="tunnel-smoke s-a" aria-hidden="true"></i><i class="tunnel-smoke s-b" aria-hidden="true"></i><i class="tunnel-smoke s-rear" aria-hidden="true"></i><i class="vid-fade" aria-hidden="true"></i></div>
+    <div class="bg"><video class="bg-video" data-src="assets/video-tunnel.mp4" data-src-m="assets/video-tunnel-m.mp4" data-rate="1.35" poster="assets/poster-tunnel.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" fetchpriority="low" aria-label="Matte black hypercar driving through a dark tunnel as faint red light gradually turns on around it, smoke drifting in the background"></video><i class="tunnel-dim" aria-hidden="true"></i><i class="tunnel-glow" aria-hidden="true"></i><i class="tunnel-smoke s-a" aria-hidden="true"></i><i class="tunnel-smoke s-b" aria-hidden="true"></i><i class="tunnel-smoke s-rear" aria-hidden="true"></i><i class="vid-fade" aria-hidden="true"></i></div>
     <div class="wrap unleashed-inner">
       <p class="label reveal"><b>04</b> UNLEASHED</p>
       <h2 class="reveal d1">Built to Defy<br /><span class="red">The Ordinary</span></h2>
@@ -5801,7 +5849,8 @@ window.PerihelionLoadThree = (function(){
       v.src = (window.PeriMobileVideo && v.dataset.srcM) ? v.dataset.srcM : v.dataset.src;
     if (v.preload !== "auto") v.preload = "auto";
   }
-  function tryPlay(v){ if (v.dataset.onview) return; if (document.hidden) return;
+  function tryPlay(v){
+    if (document.hidden) return;
     if (introActive()){ if (!v.paused) v.pause(); return; }
     ensureLoaded(v);
     if (!v.paused && !v.ended) return;
@@ -5863,7 +5912,7 @@ window.PerihelionLoadThree = (function(){
        pause only once it is well past, so edge scrolling never churns */
     var ioLoad = new IntersectionObserver(function(entries){
       entries.forEach(function(e){ if (e.isIntersecting && !introActive()) ensureLoaded(e.target); });
-    }, { rootMargin: "240px 0px" });
+    }, { rootMargin: "900px 0px" });
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (e.isIntersecting) tryPlay(e.target);
@@ -5899,63 +5948,6 @@ window.PerihelionLoadThree = (function(){
   if (heroVid && introActive())
     setTimeout(function(){ if (introActive()) ensureLoaded(heroVid); }, 5000);
   wakeVisible();
-})();
-</script>
-
-<script>
-/* THE DESIGN is driven by its own visibility, not by page load: it starts the
-   moment the clip itself is 10% on screen (so the dark opening is never missed
-   on phones or desktop), loops normally while it stays there, and pauses +
-   rewinds to 0 once it leaves. Every other clip keeps the generic behaviour. */
-(function(){
-  var v = document.querySelector('video.bg-video[data-onview]');
-  if (!v) return;
-  v.muted = true; v.setAttribute("muted",""); v.playsInline = true; v.loop = true;
-  v.playbackRate = parseFloat(v.dataset.rate || "1") || 1;
-  var needsReset = true;
-  function ensure(){
-    if (!v.getAttribute("src") && v.dataset.src)
-      v.src = (window.PeriMobileVideo && v.dataset.srcM) ? v.dataset.srcM : v.dataset.src;
-    if (v.preload !== "auto") v.preload = "auto";
-  }
-  function frac(){
-    var r = v.getBoundingClientRect();
-    if (!r.height) return 0;
-    var vis = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
-    return vis > 0 ? vis / r.height : 0;
-  }
-  function start(){
-    if (document.hidden) return;
-    ensure();
-    if (needsReset || v.currentTime > 0.05){ try { v.currentTime = 0; } catch(e){} }
-    needsReset = false;
-    var p; try { p = v.play(); } catch(e){ return; }
-    if (p && p.catch) p.catch(function(){});
-  }
-  function stop(){
-    needsReset = true;
-    try { v.pause(); } catch(e){}
-    try { v.currentTime = 0; } catch(e){}
-  }
-  if ("IntersectionObserver" in window){
-    new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) ensure(); });
-    }, {rootMargin:"800px 0px"}).observe(v);
-    new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (e.isIntersecting && e.intersectionRatio >= 0.1) start();
-        else if (!e.isIntersecting) stop();
-      });
-    }, {threshold:[0, 0.1, 0.25]}).observe(v);
-  }
-  /* safety net: some in-app browsers are unreliable about observer callbacks */
-  setInterval(function(){
-    if (document.hidden) return;
-    var f = frac();
-    if (f >= 0.1){ if (v.paused || v.ended) start(); }
-    else if (!v.paused) stop();
-  }, 400);
-  document.addEventListener("visibilitychange", function(){ if (document.hidden) stop(); });
 })();
 </script>
 </body>
